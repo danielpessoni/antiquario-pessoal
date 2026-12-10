@@ -1,10 +1,10 @@
-function App() {
+import { RouterProvider } from '@tanstack/react-router'
+import { createAppRouter } from './router'
 
-  return (
-    <>
-     
-    </>
-  )
+const router = createAppRouter()
+
+function App() {
+  return <RouterProvider router={router} />
 }
 
 export default App
