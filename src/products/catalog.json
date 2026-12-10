@@ -1,0 +1,79 @@
+{
+  // Comente ou remova um item vendido; adicione imagens em src/products/images/.
+  "items": [
+    {
+      "id": "apache",
+      "title": "Peça Apache",
+      "description": "Peça avulsa de coleção Apache, apresentada para avaliação de conservação e negociação.",
+      "image": "apache.jpeg",
+      "category": "pecas-avulsas",
+      "condition": "Boa conservação",
+      "era": "Anos 1980",
+      "collectionName": "Apache"
+    },
+    {
+      "id": "colecao-apache",
+      "title": "Coleção Apache Completa",
+      "description": "Conjunto completo da coleção Apache, com peças reunidas para avaliação comercial.",
+      "image": "colecao-apache.jpeg",
+      "category": "colecoes-completas",
+      "condition": "Boa conservação geral",
+      "completeness": "completo",
+      "era": "Anos 1980",
+      "collectionName": "Apache"
+    },
+    {
+      "id": "colecao-disney-g",
+      "title": "Coleção Disney — Edição Grande",
+      "description": "Coleção Disney em edição grande, reunida como lote completo para negociação.",
+      "image": "colecao-disney-g.jpeg",
+      "category": "colecoes-completas",
+      "condition": "Boa conservação geral",
+      "completeness": "completo",
+      "era": "Anos 1990",
+      "collectionName": "Disney"
+    },
+    {
+      "id": "colecao-disney-m",
+      "title": "Coleção Disney — Edição Média",
+      "description": "Coleção Disney em edição média, com parte das peças reunidas e completude a confirmar.",
+      "image": "colecao-disney-m.jpeg",
+      "category": "colecoes-incompletas",
+      "condition": "Conservação regular",
+      "completeness": "quase-completo",
+      "era": "Anos 1990",
+      "collectionName": "Disney"
+    },
+    {
+      "id": "colecao-olimpiadas-pepsi",
+      "title": "Coleção Olimpíadas Pepsi",
+      "description": "Conjunto promocional das Olimpíadas Pepsi, disponibilizado como coleção incompleta.",
+      "image": "colecao-olimpiadas-pepsi.jpeg",
+      "category": "colecoes-incompletas",
+      "condition": "Boa conservação geral",
+      "completeness": "poucas-pecas",
+      "era": "Anos 1990",
+      "collectionName": "Olimpíadas Pepsi"
+    },
+    {
+      "id": "donald",
+      "title": "Boneco Donald",
+      "description": "Boneco avulso do personagem Donald, indicado para colecionadores e antiquários.",
+      "image": "donald.jpeg",
+      "category": "brinquedos-avulsos",
+      "condition": "Boa conservação",
+      "era": "Anos 1980",
+      "collectionName": "Disney"
+    },
+    {
+      "id": "olimpiadas-id",
+      "title": "Crachá das Olimpíadas",
+      "description": "Peça avulsa relacionada à campanha das Olimpíadas Pepsi, adequada para completar coleções.",
+      "image": "olimpiadas-id.jpeg",
+      "category": "pecas-avulsas",
+      "condition": "Conservação regular",
+      "era": "Anos 1990",
+      "collectionName": "Olimpíadas Pepsi"
+    }
+  ]
+}

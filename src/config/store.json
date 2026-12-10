@@ -1,0 +1,48 @@
+{
+  // Telefone fictício usado apenas para demonstração.
+  "storeName": "Acervo Particular",
+  "tagline": "Antiguidades e colecionáveis para negociação direta",
+  "whatsappNumber": "55 999999999",
+  "hero": {
+    "eyebrow": "Acervo particular em desapego",
+    "title": "Antiguidades e colecionáveis para quem sabe reconhecer valor",
+    "subtitle": "Explore o acervo, selecione peças de interesse e combine os detalhes diretamente pelo WhatsApp."
+  },
+  "about": {
+    "title": "Um acervo particular em desapego",
+    "paragraphs": [
+      "Este espaço reúne peças, coleções completas e conjuntos incompletos que estão sendo disponibilizados para negociação direta.",
+      "O foco é facilitar uma primeira conversa transparente com antiquários e colecionadores, sem preços públicos ou intermediários."
+    ]
+  },
+  "footer": {
+    "description": "Acervo particular de antiguidades, brinquedos e colecionáveis.",
+    "copyright": "© 2026 Acervo Particular"
+  },
+  "categories": [
+    {
+      "slug": "colecoes-completas",
+      "label": "Coleções Completas",
+      "shortLabel": "Completas",
+      "description": "Conjuntos completos disponíveis para avaliação."
+    },
+    {
+      "slug": "colecoes-incompletas",
+      "label": "Coleções Incompletas",
+      "shortLabel": "Incompletas",
+      "description": "Coleções com peças faltantes ou grau de completude variável."
+    },
+    {
+      "slug": "brinquedos-avulsos",
+      "label": "Brinquedos Avulsos",
+      "shortLabel": "Brinquedos",
+      "description": "Brinquedos individuais de diferentes épocas."
+    },
+    {
+      "slug": "pecas-avulsas",
+      "label": "Peças Avulsas",
+      "shortLabel": "Peças avulsas",
+      "description": "Itens individuais para completar coleções ou adquirir separadamente."
+    }
+  ]
+}
