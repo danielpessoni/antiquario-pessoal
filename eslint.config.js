@@ -19,4 +19,22 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    files: ['src/contexts/CartContext.tsx'],
+    rules: {
+      'react-refresh/only-export-components': [
+        'error',
+        { allowExportNames: ['BAG_STORAGE_KEY', 'useCart'] },
+      ],
+    },
+  },
+  {
+    files: ['src/router.tsx'],
+    rules: {
+      'react-refresh/only-export-components': [
+        'error',
+        { allowExportNames: ['createAppRouter'] },
+      ],
+    },
+  },
 ])

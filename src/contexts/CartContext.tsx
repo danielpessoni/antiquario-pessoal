@@ -94,21 +94,18 @@ export function CartProvider({
 
   const clearBag = () => setSelectedIds([])
 
-  const value = useMemo<CartContextValue>(
-    () => ({
-      items,
-      itemCount: items.length,
-      isOpen,
-      openBag: () => setIsOpen(true),
-      closeBag: () => setIsOpen(false),
-      hasItem,
-      addItem,
-      removeItem,
-      toggleItem,
-      clearBag,
-    }),
-    [items, isOpen, selectedIds],
-  )
+  const value: CartContextValue = {
+    items,
+    itemCount: items.length,
+    isOpen,
+    openBag: () => setIsOpen(true),
+    closeBag: () => setIsOpen(false),
+    hasItem,
+    addItem,
+    removeItem,
+    toggleItem,
+    clearBag,
+  }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
