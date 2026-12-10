@@ -89,12 +89,14 @@ O site existe para eliminar o atrito inicial no WhatsApp: em vez de o comprador 
   - Carregamento via Google Fonts no `index.html` (ou `@fontsource`) garantindo renderização fiel sem fallback genérico.
 - **Utilitários:** `.container` (`max-width: 1440px`, `margin: 0 auto`, `padding: 0 10px`) e `.scrollbar-hide` para o carrossel mobile de categorias.
 
-### 5.2 Categorias do Acervo
-As 4 categorias fixas alinhadas ao acervo (usadas no `Header`, `Categories`, filtros de `/products` e `Footer`):
-1. `colecoes-completas` — **Coleções Completas**
-2. `colecoes-incompletas` — **Coleções Incompletas**
-3. `brinquedos-avulsos` — **Brinquedos Avulsos**
-4. `pecas-avulsas` — **Peças Avulsas** *(peças avulsas de coleções)*
+### 5.2 Configuração da Loja e Categorias (`src/config/store.json`)
+Para transformar o projeto em um **template reutilizável sem backend** (onde basta trocar identidade visual, nome da loja, número de contato, categorias, textos institucionais, produtos e imagens), os dados públicos da loja ficam centralizados em `src/config/store.json` (carregado pelo mesmo parser tolerante a comentários usado no catálogo):
+- `storeName`, `tagline`
+- `whatsappNumber` (número comercial público que compõe o link `https://wa.me/...`, sem necessidade de `.env` em um bundle estático 100% client-side)
+- `hero` (`eyebrow`, `title`, `subtitle`)
+- `about` (`title`, `paragraphs`)
+- `footer` (`description`, `copyright`)
+- `categories`: lista configurável no JSON (por padrão as 4 categorias deste acervo: `colecoes-completas` — **Coleções Completas**, `colecoes-incompletas` — **Coleções Incompletas**, `brinquedos-avulsos` — **Brinquedos Avulsos**, `pecas-avulsas` — **Peças Avulsas**).
 
 ### 5.3 Modelo de Dados e Carregamento de Catálogo (`src/products/catalog.json`)
 
@@ -177,7 +179,7 @@ export interface CatalogItemInput {
   - Sem subtotal/preços.
   - Resumo de contagem (`N peça(s) selecionada(s)`) + nota *"Valores e condições de envio/retirada combinados na conversa"*.
   - Botão principal **"Enviar Lista no WhatsApp"** (`--color-whatsapp`).
-- **Configuração do número:** `VITE_WHATSAPP_NUMBER` em `.env` (com `.env.example` documentado e tratamento amigável se a variável não estiver preenchida em ambiente local).
+- **Configuração do número:** `whatsappNumber` definido em `src/config/store.json` (com normalização para dígitos e tratamento amigável caso o campo esteja vazio/inválido). Por se tratar de um site estático público e links `wa.me/`, o número é intencionalmente público no JSON do template.
 - **Formato das mensagens (`encodeURIComponent`):**
   - **Sacola (`CartDrawer`):**
     - 1 item: `Oi, me interessei no produto [PRODUTO 1]. Podemos negociá-lo?`
@@ -192,4 +194,4 @@ export interface CatalogItemInput {
 - Escolha da biblioteca de ícones (ex.: `lucide-react`) e configuração do TanStack Router (code-based routes ou file-based plugin).
 - Design detalhado dos componentes de mockup/placeholder visual para Hero, Categorias, Galeria e Sobre, garantindo harmonia com a paleta quente e leitura clara.
 - Implementação do parser de JSON tolerante a comentários (`//` e `/* */` fora de strings) e tratamento de fallback de imagens.
-- Redação de placeholders/textos iniciais para os 7 itens baseados nos arquivos em `src/products/images/` e configuração de `.env.example` + `vercel.json` para rewrite SPA na Vercel.
+- Redação de placeholders/textos iniciais para os 7 itens baseados nos arquivos em `src/products/images/`, configuração inicial em `src/config/store.json` e `vercel.json` para rewrite SPA na Vercel.

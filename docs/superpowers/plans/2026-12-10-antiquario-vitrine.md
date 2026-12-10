@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Construir a vitrine estática completa de um acervo particular de antiguidades/colecionáveis sem backend e sem preços, permitindo que antiquários consultem detalhes comerciais das peças, montem uma Sacola de Interesse persistida localmente e enviem uma lista consolidada para o WhatsApp do proprietário, com catálogo gerenciado exclusivamente por `src/products/catalog.json` e `src/products/images/`.
+**Goal:** Construir a vitrine estática completa de um acervo particular de antiguidades/colecionáveis sem backend e sem preços, permitindo que antiquários consultem detalhes comerciais das peças, montem uma Sacola de Interesse persistida localmente e enviem uma lista consolidada para o WhatsApp do proprietário, com catálogo e dados da loja gerenciados exclusivamente por JSONs (`src/config/store.json`, `src/products/catalog.json`) e `src/products/images/`.
 
 **Architecture:** Aplicação SPA em React 19 + TypeScript + Tailwind CSS v4 com roteamento code-based via TanStack Router (`/`, `/products`, `/products/category/$category`, `/products/$productId`, `/about`) e rewrite SPA na Vercel (`vercel.json`). O catálogo é lido como texto bruto (`catalog.json?raw`), sanitizado contra comentários `//` e `/* */` para permitir comentar peças vendidas, e ligado automaticamente às imagens em `src/products/images/` via `import.meta.glob`. A Sacola de Interesse usa React Context + `localStorage` (`@Acervo:bag`) tratando cada peça como item único e delegando a montagem de links `wa.me` a um helper dedicado.
 
@@ -14,8 +14,8 @@
 
 - Zero preços, descontos, parcelamentos ou placeholders monetários em qualquer tela ou mensagem.
 - Sem backend, login, cadastro, CPF, newsletter, cálculo de CEP/frete, CNPJ, dimensões físicas, cidade/UF ou campo `status`.
-- 4 categorias fixas: `colecoes-completas` ("Coleções Completas"), `colecoes-incompletas` ("Coleções Incompletas"), `brinquedos-avulsos` ("Brinquedos Avulsos") e `pecas-avulsas` ("Peças Avulsas").
-- Gerenciamento do catálogo apenas editando `src/products/catalog.json` + arquivos em `src/products/images/`; áreas editoriais sem foto real usam mockups visuais indicando imagem futura.
+- 4 categorias configuráveis em `src/config/store.json` (padrão deste acervo: `colecoes-completas` "Coleções Completas", `colecoes-incompletas` "Coleções Incompletas", `brinquedos-avulsos` "Brinquedos Avulsos" e `pecas-avulsas` "Peças Avulsas").
+- Gerenciamento do template apenas editando `src/config/store.json`, `src/products/catalog.json` + arquivos em `src/products/images/` (sem `.env`); áreas editoriais sem foto real usam mockups visuais indicando imagem futura.
 - Todo texto visível, navegação, badges, erros e mensagens de WhatsApp em português (`pt-BR`).
 - TypeScript com `verbatimModuleSyntax: true` (usar `import type`) e `erasableSyntaxOnly: true` (sem `enum` ou parameter properties).
 - Hospedagem alvo na Vercel na raiz (`/`) com `vercel.json`.
@@ -25,7 +25,7 @@
 - `//` ou `/* */` dentro de strings no `catalog.json` (ex.: descrições com barras ou URLs) não podem ser removidos pelo parser de comentários.
 - IDs salvos em `@Acervo:bag` no `localStorage` que foram removidos ou comentados no `catalog.json` devem ser filtrados automaticamente da sacola e da mensagem de WhatsApp.
 - Nomes de arquivos de imagem no `catalog.json` com caixa diferente (`.JPEG` vs `.jpeg`) ou ausentes em `src/products/images/` não podem quebrar o carregamento do catálogo.
-- `VITE_WHATSAPP_NUMBER` ausente ou formatado com `+`, espaços ou parênteses deve ser normalizado para dígitos e nunca gerar link quebrado (`wa.me/undefined`).
+- `whatsappNumber` em `src/config/store.json` ausente ou formatado com `+`, espaços ou parênteses deve ser normalizado para dígitos e nunca gerar link quebrado (`wa.me/undefined`).
 - Acesso direto a rotas inválidas (`/products/id-inexistente` ou `/products/category/invalida`) deve exibir fallback amigável em português com retorno ao acervo.
 
 ---
@@ -39,7 +39,6 @@
 - Create: `vitest.config.ts`
 - Create: `src/test/setup.ts`
 - Create: `vercel.json`
-- Create: `.env.example`
 - Test: `src/test/foundation.test.ts`
 
 **Interfaces:**
@@ -84,77 +83,77 @@ describe('project foundation', () => {
     expect(css).toContain('--font-display:');
     expect(css).toContain('@utility container');
   });
-
-  it('documents VITE_WHATSAPP_NUMBER in .env.example', () => {
-    const envExample = readFileSync(resolve(root, '.env.example'), 'utf-8');
-    expect(envExample).toContain('VITE_WHATSAPP_NUMBER=');
-  });
 });
 ```
 
 - [ ] **Step 3: Configure Vitest and run test to confirm it fails**
 
-Create `vitest.config.ts` (merging React plugin or standalone `defineConfig` from `vitest/config` with `environment: 'jsdom'`, `setupFiles: ['./src/test/setup.ts']`) and `src/test/setup.ts` (`import '@testing-library/jest-dom/vitest';`). Add `"test": "vitest run"` to `package.json` scripts.
+Create `vitest.config.ts` (standalone `defineConfig` from `vitest/config` with `environment: 'jsdom'`, `setupFiles: ['./src/test/setup.ts']`) and `src/test/setup.ts` (`import '@testing-library/jest-dom/vitest';`). Add `"test": "vitest run"` to `package.json` scripts.
 Run: `npm test`
-Expected: FAIL (`vercel.json` missing, tokens missing in `globals.css`, `.env.example` missing).
+Expected: FAIL (`vercel.json` missing, tokens missing in `globals.css`).
 
-- [ ] **Step 4: Implement `vercel.json`, `.env.example`, `index.html`, and `src/styles/globals.css`**
+- [ ] **Step 4: Implement `vercel.json`, `index.html`, and `src/styles/globals.css`**
 
 - `vercel.json`: `{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }`
-- `.env.example`: `VITE_WHATSAPP_NUMBER=5511999999999` (with comment explaining country code + DDD + number without `+` or spaces).
 - `index.html`: `<html lang="pt-BR">`, `<title>Acervo Particular — Antiguidades & Colecionáveis</title>`, Google Fonts `<link>` for `Cormorant Garamond` (500, 600, 700) and `Plus Jakarta Sans` (400, 500, 600, 700).
 - `src/styles/globals.css`: `@import "tailwindcss";`, `@theme` block with all tokens from spec Section 5.1 (`--color-background: #FFFFFF`, `--color-surface: #F4EFE6`, `--color-surface-alt: #EAE2D3`, `--color-border: #D4C9B8`, `--color-text: #1F1B18`, `--color-text-secondary: #4A423B`, `--color-text-tertiary: #7A6F64`, `--color-heading: #2B2118`, `--color-primary: #2F4538`, `--color-primary-hover: #23352B`, `--color-accent: #9A6B2F`, `--color-accent-hover: #7D5422`, `--color-accent-light: #F3E8D6`, `--color-whatsapp: #1F7A4C`, `--color-whatsapp-hover: #17603B`, `--color-error: #B83B3B`, `--color-footer-bg: #211D1A`, `--font-display`, `--font-sans`), `body` base styles (`background-color: var(--color-surface); color: var(--color-text); font-family: var(--font-sans);`), `@utility container` (`max-width: 1440px; margin: 0 auto; padding: 0 10px;`), and `.scrollbar-hide`.
 
 - [ ] **Step 5: Run tests to verify pass and commit**
 
 Run: `npm test`
-Expected: PASS (3 tests passing).
+Expected: PASS (2 tests passing).
 ```powershell
-git add package.json package-lock.json vitest.config.ts src/test/setup.ts src/test/foundation.test.ts vercel.json .env.example index.html src/styles/globals.css
+git add package.json package-lock.json vitest.config.ts src/test/setup.ts src/test/foundation.test.ts vercel.json index.html src/styles/globals.css
 git commit -m "chore: configure design tokens, test harness and Vercel SPA rewrite"
 ```
 
 ---
 
-### Task 2: Catalog Types, Comment-Safe JSON Loader, Image Glob Resolver & Initial Catalog
+### Task 2: Store Config JSON, Catalog Types, Comment-Safe JSON Loader & Image Resolver
 
 **Files:**
 - Create: `src/types/catalog.ts`
-- Create: `src/data/categories.ts`
 - Create: `src/data/jsonc.ts`
+- Create: `src/config/store.json`
+- Create: `src/data/store.ts`
+- Create: `src/data/categories.ts`
 - Create: `src/data/catalog.ts`
 - Create: `src/products/catalog.json`
 - Test: `src/data/catalog.test.ts`
 
 **Interfaces:**
 - Produces (`src/types/catalog.ts`):
-  - `CategorySlug = 'colecoes-completas' | 'colecoes-incompletas' | 'brinquedos-avulsos' | 'pecas-avulsas'`
+  - `CategorySlug = string` (com os 4 slugs padrão em `store.json`: `'colecoes-completas' | 'colecoes-incompletas' | 'brinquedos-avulsos' | 'pecas-avulsas'`)
   - `CompletenessLevel = 'completo' | 'quase-completo' | 'poucas-pecas'`
   - `CatalogItemInput` (`id`, `title`, `description`, `images?: string[]`, `image?: string`, `category`, `condition?`, `completeness?`, `era?`, `collectionName?`)
   - `CatalogPiece` (normalized `CatalogItemInput` with resolved `imageUrls: string[]` and `missingImages: string[]`)
   - `CategoryInfo` (`slug`, `label`, `shortLabel`, `description`)
-- Produces (`src/data/categories.ts`):
-  - `CATEGORIES: readonly CategoryInfo[]`
-  - `CATEGORY_MAP: Record<CategorySlug, CategoryInfo>`
-  - `COMPLETENESS_LABELS: Record<CompletenessLevel, string>`
-  - `isCategorySlug(value: string): value is CategorySlug`
+  - `StoreConfig` (`storeName`, `tagline`, `whatsappNumber`, `hero`, `about`, `footer`, `categories`)
 - Produces (`src/data/jsonc.ts`):
   - `stripJsonComments(raw: string): string`
-  - `parseCatalogJson(raw: string): unknown`
+  - `parseJsonWithComments<T>(raw: string): T`
+- Produces (`src/data/store.ts`):
+  - `getStoreConfig(): StoreConfig` (lê `src/config/store.json?raw` via `parseJsonWithComments`)
+- Produces (`src/data/categories.ts`):
+  - `CATEGORIES: readonly CategoryInfo[]` (derivado de `getStoreConfig().categories`)
+  - `CATEGORY_MAP: Record<string, CategoryInfo>`
+  - `COMPLETENESS_LABELS: Record<CompletenessLevel, string>`
+  - `isCategorySlug(value: string): boolean`
 - Produces (`src/data/catalog.ts`):
   - `resolveProductImages(filenames: string[], imageMap: Record<string, string>): { imageUrls: string[]; missingImages: string[] }`
-  - `loadCatalogFromRaw(raw: string, imageMap: Record<string, string>): CatalogPiece[]`
+  - `loadCatalogFromRaw(raw: string, imageMap: Record<string, string>, validCategories?: Set<string>): CatalogPiece[]`
   - `getCatalogPieces(): CatalogPiece[]`
   - `getPieceById(id: string): CatalogPiece | undefined`
-  - `getPiecesByCategory(category: CategorySlug): CatalogPiece[]`
+  - `getPiecesByCategory(category: string): CatalogPiece[]`
 
-- [ ] **Step 1: Write the failing catalog and JSONC tests**
+- [ ] **Step 1: Write the failing catalog, store config, and JSONC tests**
 
 Create `src/data/catalog.test.ts` covering:
 - `stripJsonComments` removes `//` and `/* ... */` comments and trailing commas without altering `//` or `/* */` inside quoted strings (e.g. `"description": "Link ref // lote /*A*/"`).
 - `loadCatalogFromRaw` ignores commented-out items and keeps active ones.
 - `loadCatalogFromRaw` normalizes single `image` string into `imageUrls`, matches filenames case-insensitively (`APACHE.JPEG` -> `apache.jpeg`), and records missing filenames in `missingImages` without throwing.
-- `loadCatalogFromRaw` skips entries missing `id`, `title`, or valid `CategorySlug` instead of crashing the catalog.
+- `loadCatalogFromRaw` skips entries missing `id`, `title`, or valid category from `store.json` instead of crashing the catalog.
+- `getStoreConfig()` loads `src/config/store.json` with `storeName`, `whatsappNumber`, `hero`, `about`, `footer`, and 4 `categories`.
 - `getCatalogPieces()` loads the real `src/products/catalog.json` and resolves all 7 images present in `src/products/images/` with `missingImages` empty.
 
 - [ ] **Step 2: Run test to verify it fails**
@@ -162,19 +161,21 @@ Create `src/data/catalog.test.ts` covering:
 Run: `npx vitest run src/data/catalog.test.ts`
 Expected: FAIL (modules not found).
 
-- [ ] **Step 3: Implement types, categories, `stripJsonComments`, `catalog.ts`, and `src/products/catalog.json`**
+- [ ] **Step 3: Implement types, `jsonc.ts`, `store.json`, `store.ts`, `categories.ts`, `catalog.ts`, and `src/products/catalog.json`**
 
 - In `src/data/jsonc.ts`: implement a single-pass character scanner for `stripJsonComments(raw: string): string` that tracks `inString` and escaped quotes `\"`, strips `//...\n` and `/*...*/` outside strings, and removes trailing commas before `}` or `]`.
+- In `src/config/store.json`: configure `storeName` (`"Acervo Particular"`), `tagline`, `whatsappNumber` (`"5511999999999"` com comentário indicando substituição pelo número real do cliente), `hero`, `about`, `footer`, e as 4 `categories` (`colecoes-completas`, `colecoes-incompletas`, `brinquedos-avulsos`, `pecas-avulsas`).
+- In `src/data/store.ts` e `src/data/categories.ts`: carregar `store.json?raw` via `parseJsonWithComments` e expor `getStoreConfig()`, `CATEGORIES`, `CATEGORY_MAP`, `COMPLETENESS_LABELS`, `isCategorySlug`.
 - In `src/data/catalog.ts`: use `import.meta.glob('../products/images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' })` to build a lowercase-filename lookup map, and import `rawCatalog` from `../products/catalog.json?raw`. Warn in `console.warn` during dev when an image filename is missing or an item is invalid, while returning clean `CatalogPiece[]`.
 - In `src/products/catalog.json`: add a brief header comment explaining how to add/comment/remove items, and populate 7 draft entries referencing `apache.jpeg`, `colecao-apache.jpeg`, `colecao-disney-g.jpeg`, `colecao-disney-m.jpeg`, `colecao-olimpiadas-pepsi.jpeg`, `donald.jpeg`, and `olimpiadas-id.jpeg` across the 4 categories with realistic placeholder titles, commercial details (`condition`, `completeness`, `era`, `collectionName`), and zero prices.
 
 - [ ] **Step 4: Run tests to verify pass and commit**
 
 Run: `npx vitest run src/data/catalog.test.ts`
-Expected: PASS (all catalog and JSONC tests passing).
+Expected: PASS (all store, catalog, and JSONC tests passing).
 ```powershell
-git add src/types/catalog.ts src/data/categories.ts src/data/jsonc.ts src/data/catalog.ts src/products/catalog.json src/data/catalog.test.ts
-git commit -m "feat: add catalog JSONC loader with automatic image resolution"
+git add src/types/catalog.ts src/data/jsonc.ts src/config/store.json src/data/store.ts src/data/categories.ts src/data/catalog.ts src/products/catalog.json src/data/catalog.test.ts
+git commit -m "feat: add store.json config, catalog JSONC loader and image resolver"
 ```
 
 ---
@@ -219,7 +220,7 @@ Expected: FAIL (modules not found).
 
 - [ ] **Step 3: Implement `src/helpers/whatsapp.ts` and `src/contexts/CartContext.tsx`**
 
-- In `src/helpers/whatsapp.ts`: default phone reads `import.meta.env.VITE_WHATSAPP_NUMBER`; strip all non-digits in `normalizeWhatsappNumber` and treat `< 10` digits as unconfigured; return `null` from `buildWhatsappUrl` if unconfigured.
+- In `src/helpers/whatsapp.ts`: default phone reads `getStoreConfig().whatsappNumber`; strip all non-digits in `normalizeWhatsappNumber` and treat `< 10` digits as unconfigured; return `null` from `buildWhatsappUrl` if unconfigured.
 - In `src/contexts/CartContext.tsx`: read `@Acervo:bag` safely inside `try/catch`, filter stored IDs against `availablePieces`, deduplicate via `Set`, and sync changes to `localStorage`.
 
 - [ ] **Step 4: Run tests to verify pass and commit**
@@ -249,8 +250,8 @@ git commit -m "feat: add unique-piece bag context and WhatsApp message builder"
   - `ImagePlaceholder({ label, hint?, className?, tone? })` — renders warm framed editorial placeholder (`--color-surface-alt`, `--color-border`, camera/image icon from `lucide-react`, clear Portuguese label indicating future photo).
   - `Header({ onOpenMobileMenu: () => void })` — floating capsule (`fixed top-0 left-0 right-0 z-20`, inner `bg-background/95 backdrop-blur rounded-2xl shadow-md max-w-330 mx-auto`), brand name `"Acervo Particular"`, links (`Acervo`, 4 categories, `Sobre`), `CartButton` with `--color-error` count badge.
   - `MenuMobile({ isOpen: boolean; onClose: () => void })` — left slide-out drawer with navigation links + direct WhatsApp link.
-  - `CartDrawer()` — right slide-out drawer (`w-80 md:w-100 bg-background`), displays selected pieces (thumbnail or `ImagePlaceholder`, title, category label, optional `collectionName`/`completeness`, remove button), empty state, clear bag button, and footer with item count, negotiation disclaimer, and `Enviar Lista no WhatsApp` CTA (`bg-whatsapp hover:bg-whatsapp-hover text-white`). If `VITE_WHATSAPP_NUMBER` is not configured, shows an accessible inline alert explaining configuration instead of a broken link.
-  - `Footer()` — dark warm `bg-footer-bg text-surface-alt`, personal collection intro, category links, `Sobre o Acervo`, direct WhatsApp link, personal copyright line (no newsletter, no CNPJ).
+  - `CartDrawer()` — right slide-out drawer (`w-80 md:w-100 bg-background`), displays selected pieces (thumbnail or `ImagePlaceholder`, title, category label, optional `collectionName`/`completeness`, remove button), empty state, clear bag button, and footer with item count, negotiation disclaimer, and `Enviar Lista no WhatsApp` CTA (`bg-whatsapp hover:bg-whatsapp-hover text-white`). If `whatsappNumber` in `src/config/store.json` is not configured/valid, shows an accessible inline alert explaining configuration instead of a broken link.
+  - `Footer()` — dark warm `bg-footer-bg text-surface-alt`, copy read from `getStoreConfig()`, category links, `Sobre o Acervo`, direct WhatsApp link, personal copyright line (no newsletter, no CNPJ).
 
 - [ ] **Step 1: Write the failing `CartDrawer` test**
 
@@ -291,7 +292,7 @@ git commit -m "feat: add layout shell components and Sacola de Interesse drawer"
 **Interfaces:**
 - Consumes: `ImagePlaceholder` (`src/components/ImagePlaceholder.tsx`), `CATEGORIES` (`src/data/categories.ts`), `getCatalogPieces` (`src/data/catalog.ts`), TanStack Router `Link`.
 - Produces:
-  - `Hero()` — `h-125 rounded-[20px]` editorial banner using `ImagePlaceholder` (with dark overlay scrim for contrast), display heading (`--font-display`), concise subtitle addressed to antiquários/colecionadores, and two pill CTAs (`Explorar Acervo` -> `/products`, `Sobre o Acervo` -> `/about`).
+  - `Hero()` — `h-125 rounded-[20px]` editorial banner using `ImagePlaceholder` (with dark overlay scrim for contrast), copy from `getStoreConfig().hero` in display heading (`--font-display`), and two pill CTAs (`Explorar Acervo` -> `/products`, `Sobre o Acervo` -> `/about`).
   - `Categories({ pieces: CatalogPiece[] })` — mobile horizontal snap carousel (`scrollbar-hide`) -> desktop `lg:grid-cols-4` rendering the 4 categories with `ImagePlaceholder` cards, piece counts, and category links (`/products/category/$category`).
   - `Gallery({ pieces: CatalogPiece[] })` — 4x3 Bento Grid (`highlight` 2x2 + 5 complementary areas) per `DESIGN.md` Section 1.3 item 5; uses existing product images for featured slots if available and `ImagePlaceholder` mockups for editorial slots without dedicated photos, with interactive overlay (`Ver Acervo` / `Explorar Coleções`).
   - `HomePage()` — composes `Hero`, `Categories`, and `Gallery` inside `.container` with header top-offset compensation (`pt-28 md:pt-32`).
@@ -341,7 +342,7 @@ git commit -m "feat: build Home page with Hero, Categories and Bento Gallery moc
   - `ProductCard({ piece: CatalogPiece })` — white card (`bg-background rounded-2xl shadow-md`), primary image (or `ImagePlaceholder`), category & completeness badges, `title`, commercial summary (`collectionName`, `era`, `condition` when present), NO price, link to `/products/$productId` (`Ver detalhes`), and Sacola toggle button (`Adicionar à sacola` / `Na sacola`).
   - `CatalogPage({ categorySlug?: string })` — handles `/products` and `/products/category/$category`; invalid category slug displays a clear fallback message in Portuguese with link to `/products`. Includes category filter pills and piece count.
   - `ProductDetailPage({ productId: string })` — breadcrumb, `flex-col lg:flex-row` layout, image gallery with thumbnail switcher, commercial specs block (`Coleção`, `Grau de completude`, `Estado de conservação`, `Época aproximada` rendered only when defined), full `description`, static negotiation notice (no CEP/price), `Tenho interesse — Chamar no WhatsApp` CTA, and `Adicionar à Sacola de Interesse` / `Na sacola — Abrir sacola` toggle. Invalid `productId` renders a Portuguese not-found view with link back to `/products`.
-  - `AboutPage()` — 50/50 split-screen (`md:min-h-[calc(100vh-8rem)]`) with `ImagePlaceholder` + personal story & negotiation workflow for antiquários.
+  - `AboutPage()` — 50/50 split-screen (`md:min-h-[calc(100vh-8rem)]`) with `ImagePlaceholder` + copy from `getStoreConfig().about`.
   - `src/router.tsx` — exports `createAppRouter(history?)` using TanStack Router code-based routes (`/`, `/products`, `/products/category/$category`, `/products/$productId`, `/about`) + `notFoundComponent`.
 
 - [ ] **Step 1: Write the failing `CatalogAndDetail` test**
