@@ -14,5 +14,5 @@ export const COMPLETENESS_LABELS: Record<CompletenessLevel, string> = {
 }
 
 export function isCategorySlug(value: string): boolean {
-  return value in CATEGORY_MAP
+  return Object.hasOwn(CATEGORY_MAP, value)
 }

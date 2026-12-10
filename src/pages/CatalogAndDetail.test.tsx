@@ -41,6 +41,10 @@ describe('catalog and piece detail routes', () => {
       'href',
       '/products',
     )
+
+    await renderAt('/products/category/toString')
+
+    expect(screen.getByText(/Categoria não encontrada/i)).toBeInTheDocument()
   })
 
   it('renders detail commercial fields and updates the bag', async () => {
