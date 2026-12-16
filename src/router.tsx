@@ -41,7 +41,7 @@ const productDetailRoute = createRoute({
   path: 'products/$productId',
   component: function ProductDetailRoute() {
     const { productId } = productDetailRoute.useParams()
-    return <ProductDetailPage productId={productId} />
+    return <ProductDetailPage key={productId} productId={productId} />
   },
 })
 
