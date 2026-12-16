@@ -1,5 +1,5 @@
-import { ImagePlaceholder } from '../components/ImagePlaceholder'
 import { getStoreConfig } from '../data/store'
+import capaSobreUrl from '../products/images/capa-sobre.png'
 
 export function AboutPage() {
   const about = getStoreConfig().about
@@ -7,10 +7,10 @@ export function AboutPage() {
   return (
     <section className="container pt-28 md:pt-32">
       <div className="grid overflow-hidden rounded-[20px] bg-background md:min-h-[calc(100vh-8rem)] md:grid-cols-2">
-        <ImagePlaceholder
-          label="Foto do acervo"
-          hint="Foto futura — imagem do ambiente ou coleção"
-          className="min-h-[360px] rounded-none"
+        <img
+          src={capaSobreUrl}
+          alt="Coleção de brinquedos antigos e peças de jogos"
+          className="min-h-[360px] w-full bg-surface-alt object-contain"
         />
         <div className="flex flex-col justify-center p-8 md:p-14">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
