@@ -4,7 +4,7 @@ import { CATEGORIES } from './categories'
 import { parseJsonWithComments } from './jsonc'
 
 const imageModules = import.meta.glob(
-  '../products/images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+  '../products/images/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
   { eager: true, import: 'default' },
 ) as Record<string, string>
 

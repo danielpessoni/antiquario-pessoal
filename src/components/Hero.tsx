@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { getStoreConfig } from '../data/store'
-import capaUrl from '../products/images/capa.jpg'
+import capaUrl from '../products/images/site/capa.jpg'
 
 export function Hero() {
   const hero = getStoreConfig().hero

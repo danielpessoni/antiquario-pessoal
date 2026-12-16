@@ -1,5 +1,5 @@
 import { getStoreConfig } from '../data/store'
-import capaSobreUrl from '../products/images/capa-sobre.png'
+import capaSobreUrl from '../products/images/site/capa-sobre.png'
 
 export function AboutPage() {
   const about = getStoreConfig().about
