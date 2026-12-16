@@ -11,7 +11,7 @@
   "about": {
     "title": "Um acervo particular em desapego",
     "paragraphs": [
-      "Este espaço reúne peças, coleções completas e conjuntos incompletos que estão sendo disponibilizados para negociação direta.",
+      "Este espaço reúne peças e conjuntos que estão sendo disponibilizados para negociação direta.",
       "O foco é facilitar uma primeira conversa transparente com antiquários e colecionadores, sem preços públicos ou intermediários."
     ]
   },
@@ -21,28 +21,28 @@
   },
   "categories": [
     {
-      "slug": "colecoes-completas",
-      "label": "Coleções Completas",
-      "shortLabel": "Completas",
-      "description": "Conjuntos completos disponíveis para avaliação."
-    },
-    {
-      "slug": "colecoes-incompletas",
-      "label": "Coleções Incompletas",
-      "shortLabel": "Incompletas",
-      "description": "Coleções com peças faltantes ou grau de completude variável."
-    },
-    {
-      "slug": "brinquedos-avulsos",
-      "label": "Brinquedos Avulsos",
-      "shortLabel": "Brinquedos",
-      "description": "Brinquedos individuais de diferentes épocas."
+      "slug": "colecoes",
+      "label": "Coleções",
+      "shortLabel": "Coleções",
+      "description": "Conjuntos e coleções de peças antigas."
     },
     {
       "slug": "pecas-avulsas",
-      "label": "Peças Avulsas",
+      "label": "Peças avulsas",
       "shortLabel": "Peças avulsas",
-      "description": "Itens individuais para completar coleções ou adquirir separadamente."
+      "description": "Peças individuais que pertencem a coleções."
+    },
+    {
+      "slug": "brinquedos-avulsos",
+      "label": "Brinquedos",
+      "shortLabel": "Brinquedos",
+      "description": "Bonecos e brinquedos individuais de diferentes épocas."
+    },
+    {
+      "slug": "jogos",
+      "label": "Jogos",
+      "shortLabel": "Jogos",
+      "description": "Jogos de tabuleiro, peças, e outras formas de brincar."
     }
   ]
 }

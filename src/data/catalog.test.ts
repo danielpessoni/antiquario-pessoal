@@ -32,14 +32,14 @@ describe('catalog loader', () => {
           "title": "Apache",
           "description": "Peça de coleção",
           "image": "APACHE.JPEG",
-          "category": "colecoes-completas"
+          "category": "colecoes"
         },
         {
           "id": "ausente",
           "title": "Ausente",
           "description": "Imagem ainda não enviada",
           "images": ["nao-existe.jpeg"],
-          "category": "colecoes-completas"
+          "category": "colecoes"
         }
       ]
     }`
@@ -47,7 +47,7 @@ describe('catalog loader', () => {
     const pieces = loadCatalogFromRaw(
       raw,
       { 'apache.jpeg': '/apache.jpeg' },
-      new Set(['colecoes-completas']),
+      new Set(['colecoes']),
     )
 
     expect(pieces).toHaveLength(2)
@@ -59,13 +59,13 @@ describe('catalog loader', () => {
   it('skips entries missing required fields or a valid category', () => {
     const raw = `{
       "items": [
-        { "title": "Sem id", "description": "Teste", "category": "colecoes-completas" },
-        { "id": "sem-titulo", "description": "Teste", "category": "colecoes-completas" },
+        { "title": "Sem id", "description": "Teste", "category": "colecoes" },
+        { "id": "sem-titulo", "description": "Teste", "category": "colecoes" },
         { "id": "categoria-invalida", "title": "Teste", "description": "Teste", "category": "outro" }
       ]
     }`
 
-    expect(loadCatalogFromRaw(raw, {}, new Set(['colecoes-completas']))).toEqual([])
+    expect(loadCatalogFromRaw(raw, {}, new Set(['colecoes']))).toEqual([])
   })
 })
 
@@ -81,10 +81,18 @@ describe('store and real catalog', () => {
     expect(config.categories).toHaveLength(4)
   })
 
-  it('resolves all seven real catalog images', () => {
+  it('loads all 33 listed products with resolved images and intended categories', () => {
     const pieces = getCatalogPieces()
 
-    expect(pieces).toHaveLength(7)
-    expect(pieces.every((piece) => piece.missingImages.length === 0)).toBe(true)
+    expect(pieces).toHaveLength(33)
+    expect(
+      pieces.every(
+        (piece) => piece.imageUrls.length > 0 && piece.missingImages.length === 0,
+      ),
+    ).toBe(true)
+    expect(pieces.filter((piece) => piece.category === 'colecoes')).toHaveLength(2)
+    expect(pieces.filter((piece) => piece.category === 'pecas-avulsas')).toHaveLength(25)
+    expect(pieces.filter((piece) => piece.category === 'brinquedos-avulsos')).toHaveLength(3)
+    expect(pieces.filter((piece) => piece.category === 'jogos')).toHaveLength(3)
   })
 })

@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { CatalogPiece } from '../types/catalog'
 import { useCart } from '../contexts/CartContext'
-import { CATEGORIES, COMPLETENESS_LABELS } from '../data/categories'
+import { CATEGORIES } from '../data/categories'
 import { ImagePlaceholder } from './ImagePlaceholder'
 
 export function ProductCard({ piece }: { piece: CatalogPiece }) {
@@ -32,11 +32,6 @@ export function ProductCard({ piece }: { piece: CatalogPiece }) {
           <span className="rounded-full bg-accent-light px-3 py-1 text-xs font-semibold text-accent">
             {category?.label ?? piece.category}
           </span>
-          {piece.completeness && (
-            <span className="rounded-full bg-surface-alt px-3 py-1 text-xs font-semibold text-text-secondary">
-              {COMPLETENESS_LABELS[piece.completeness]}
-            </span>
-          )}
         </div>
 
         <h2 className="font-display text-2xl font-bold text-heading">{piece.title}</h2>

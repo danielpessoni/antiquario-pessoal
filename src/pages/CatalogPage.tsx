@@ -40,7 +40,7 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
           Acervo particular
         </p>
         <h1 className="mt-2 font-display text-4xl font-bold text-heading md:text-5xl">
-          {category?.label ?? 'Acervo Completo'}
+          {category?.label ?? 'Todo o acervo'}
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary">
           {category?.description ??

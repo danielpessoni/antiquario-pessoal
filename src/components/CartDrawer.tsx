@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Trash2, X } from 'lucide-react'
 import { useCart } from '../contexts/CartContext'
-import { CATEGORIES, COMPLETENESS_LABELS } from '../data/categories'
+import { CATEGORIES } from '../data/categories'
 import { getStoreConfig } from '../data/store'
 import {
   buildBagMessage,
@@ -81,11 +81,6 @@ export function CartDrawer() {
                 const category = CATEGORIES.find(
                   (candidate) => candidate.slug === piece.category,
                 )
-                const completeness =
-                  piece.completeness !== undefined
-                    ? COMPLETENESS_LABELS[piece.completeness]
-                    : undefined
-
                 return (
                   <article
                     key={piece.id}
@@ -121,11 +116,9 @@ export function CartDrawer() {
                       <p className="mt-1 text-xs text-text-tertiary">
                         {category?.label ?? piece.category}
                       </p>
-                      {(piece.collectionName || completeness) && (
+                      {piece.collectionName && (
                         <p className="mt-1 text-xs text-text-secondary">
-                          {[piece.collectionName, completeness]
-                            .filter(Boolean)
-                            .join(' · ')}
+                          {piece.collectionName}
                         </p>
                       )}
                     </div>

@@ -1,7 +1,5 @@
 export type CategorySlug = string
 
-export type CompletenessLevel = 'completo' | 'quase-completo' | 'poucas-pecas'
-
 export interface CatalogItemInput {
   id: string
   title: string
@@ -10,7 +8,6 @@ export interface CatalogItemInput {
   image?: string
   category: CategorySlug
   condition?: string
-  completeness?: CompletenessLevel
   era?: string
   collectionName?: string
 }

@@ -54,7 +54,7 @@ export function MenuMobile({
             onClick={onClose}
             className="rounded-md px-3 py-3 text-lg font-semibold hover:bg-surface-alt"
           >
-            Acervo completo
+            Todo o acervo
           </Link>
           {CATEGORIES.map((category) => (
             <Link
