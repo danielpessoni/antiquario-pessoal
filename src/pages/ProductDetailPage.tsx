@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { ImagePlaceholder } from '../components/ImagePlaceholder'
 import { useCart } from '../contexts/CartContext'
-import { CATEGORIES, COMPLETENESS_LABELS } from '../data/categories'
+import { CATEGORIES } from '../data/categories'
 import { getPieceById } from '../data/catalog'
 import { getStoreConfig } from '../data/store'
 import {
@@ -68,7 +69,7 @@ export function ProductDetailPage({ productId }: { productId: string }) {
 
       <div className="flex flex-col gap-10 lg:flex-row">
         <div className="lg:w-1/2">
-          <div className="h-[420px] overflow-hidden rounded-2xl bg-background md:h-[560px]">
+          <div className="relative h-[420px] overflow-hidden rounded-2xl bg-background md:h-[560px]">
             {piece.imageUrls[activeImage] ? (
               <img
                 src={piece.imageUrls[activeImage]}
@@ -81,6 +82,43 @@ export function ProductDetailPage({ productId }: { productId: string }) {
                 hint="Imagem não cadastrada"
                 className="rounded-2xl"
               />
+            )}
+            {piece.imageUrls.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveImage(
+                      (current) =>
+                        (current - 1 + piece.imageUrls.length) %
+                        piece.imageUrls.length,
+                    )
+                  }
+                  className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-heading shadow-md transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  aria-label="Imagem anterior"
+                >
+                  <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveImage(
+                      (current) => (current + 1) % piece.imageUrls.length,
+                    )
+                  }
+                  className="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-heading shadow-md transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  aria-label="Próxima imagem"
+                >
+                  <ChevronRight aria-hidden="true" className="h-5 w-5" />
+                </button>
+                <div
+                  aria-live="polite"
+                  aria-atomic="true"
+                  className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-sm font-medium text-white shadow"
+                >
+                  {activeImage + 1} / {piece.imageUrls.length}
+                </div>
+              </>
             )}
           </div>
           {piece.imageUrls.length > 1 && (
@@ -106,11 +144,6 @@ export function ProductDetailPage({ productId }: { productId: string }) {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">
             {category?.label ?? piece.category}
           </p>
-          {piece.completeness && (
-            <span className="mt-3 inline-block rounded-full bg-accent-light px-3 py-1 text-xs font-semibold text-accent">
-              {COMPLETENESS_LABELS[piece.completeness]}
-            </span>
-          )}
           <h1 className="mt-3 font-display text-4xl font-bold text-heading md:text-5xl">
             {piece.title}
           </h1>
@@ -123,16 +156,6 @@ export function ProductDetailPage({ productId }: { productId: string }) {
                 </dt>
                 <dd className="mt-1 font-semibold text-heading">
                   {piece.collectionName}
-                </dd>
-              </div>
-            )}
-            {piece.completeness && (
-              <div>
-                <dt className="text-xs uppercase tracking-wider text-text-tertiary">
-                  Grau de completude
-                </dt>
-                <dd className="mt-1 font-semibold text-heading">
-                  {COMPLETENESS_LABELS[piece.completeness]}
                 </dd>
               </div>
             )}
