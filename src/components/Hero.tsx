@@ -1,17 +1,16 @@
 import { Link } from '@tanstack/react-router'
 import { getStoreConfig } from '../data/store'
-import { ImagePlaceholder } from './ImagePlaceholder'
+import capaUrl from '../products/images/capa.jpg'
 
 export function Hero() {
   const hero = getStoreConfig().hero
 
   return (
     <section className="relative h-[500px] overflow-hidden rounded-[20px]">
-      <ImagePlaceholder
-        label="Imagem de capa do acervo"
-        hint="Foto futura — substituir por uma imagem real"
-        tone="dark"
-        className="rounded-[20px]"
+      <img
+        src={capaUrl}
+        alt="Imagem de capa do acervo"
+        className="h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-black/35" />
       <div className="absolute inset-x-0 bottom-0 p-6 md:p-12">
