@@ -11,12 +11,15 @@ export function ProductCard({ piece }: { piece: CatalogPiece }) {
 
   return (
     <article className="overflow-hidden rounded-2xl bg-background shadow-md">
-      <Link to={`/products/${piece.id}`} className="block h-64 overflow-hidden">
+      <Link
+        to={`/products/${piece.id}`}
+        className="block h-64 overflow-hidden bg-surface-alt"
+      >
         {piece.imageUrls[0] ? (
           <img
             src={piece.imageUrls[0]}
             alt={piece.title}
-            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+            className="h-full w-full object-contain"
           />
         ) : (
           <ImagePlaceholder

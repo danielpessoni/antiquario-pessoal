@@ -21,7 +21,7 @@ function GalleryTile({
         <img
           src={piece.imageUrls[0]}
           alt={piece.title}
-          className="h-full w-full object-cover"
+          className="h-full w-full bg-surface-alt object-contain"
         />
       ) : (
         <ImagePlaceholder
