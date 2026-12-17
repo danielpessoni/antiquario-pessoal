@@ -1,8 +1,52 @@
 {
   "items": [
     {
+      "id": "boneca-dorminhoca-guarda-pijama-vintage",
+      "title": "Boneca Dorminhoca Guarda-Pijama Vintage (Anos 50/60) – 60 cm",
+      "shortDescription": "Boneca guarda-pijama rara de 60 cm; charme retrô para coleções e decoração.",
+      "description": "Clássica boneca guarda-pijama das décadas de 1950/60, tradicionalmente mantida sobre a cama para guardar o pijama durante o dia. Com 60 cm de altura, é uma peça de presença marcante que combina corpo macio em chenille com rosto e mãos em massa pintados à mão, trazendo a expressão sonolenta típica dos brinquedos antigos. O modelo preserva o zíper original nas costas em pleno funcionamento, sendo uma ótima escolha para colecionadores de bonecas antigas ou decoração retrô com memória afetiva.\n\n• Época: Décadas de 1950/1960\n• Dimensões: 60 cm de altura\n• Material: Corpo em chenille; rosto e mãos em massa pintados à mão\n• Diferenciais: Zíper original nas costas funcionando perfeitamente",
+      "images": ["dorminhoca-frente.jpg", "dorminhoca-verso.jpg"],
+      "category": "brinquedos-avulsos",
+      "era": "Décadas de 1950/1960"
+    },
+    {
+      "id": "ursinho-pelucia-soldadinho-vintage",
+      "title": "Ursinho de Pelúcia Soldadinho Vintage (Anos 50/60) – 50 cm",
+      "shortDescription": "Ursinho soldadinho completo, olhos de vidro e traje original; peça rara para colecionadores.",
+      "description": "Encantador ursinho de pelúcia das décadas de 1950/1960 caracterizado como soldadinho, um modelo clássico e cada vez mais raro de encontrar completo com suas vestimentas. A peça preserva chapéu, colete, calça e sapatos originais da época, além de olhos de vidro que conferem uma expressão única e nostálgica. Com 50 cm de altura, destaca-se em coleções de brinquedos antigos, decorações retrô ou vitrines de antiguidades.\n\n• Época: Décadas de 1950/1960\n• Dimensões: 50 cm de altura\n• Características: Olhos de vidro e traje completo original de época (chapéu, colete, calça e sapatos)",
+      "images": ["urco-soldado-frente.jpg", "urco-soldado-verso.jpg"],
+      "category": "brinquedos-avulsos",
+      "era": "Décadas de 1950/1960"
+    },
+    {
+      "id": "cachorrinho-pelucia-vintage-25-30",
+      "title": "Cachorrinho de Pelúcia Vintage – 25 x 30 cm",
+      "shortDescription": "Cachorrinho artesanal de pelúcia, com detalhes delicados e muito charme retrô.",
+      "description": "Encantador cachorrinho de pelúcia antigo que resgata a delicadeza e o acabamento artesanal dos brinquedos de época. O modelo destaca-se pelos detalhes clássicos feitos com capricho, como orelhas com forro de tecido, nariz de botão e focinho bordado. Com 25 cm de altura por 30 cm de comprimento, é uma peça nostálgica e cheia de charme, ideal para colecionadores de brinquedos antigos ou para compor uma decoração retrô afetiva.\n\n• Dimensões: 25 cm de altura x 30 cm de comprimento\n• Material e Acabamento: Pelúcia com forro de tecido nas orelhas, nariz de botão e focinho bordado",
+      "images": ["caop-frente.jpg", "caop-lado.jpg"],
+      "category": "brinquedos-avulsos"
+    },
+    {
+      "id": "cachorro-pelucia-vintage-35-40",
+      "title": "Cachorro de Pelúcia Vintage (Anos 50/60) – 35 x 40 cm",
+      "shortDescription": "Cachorro de pelúcia dos anos 50/60, raro, com nariz de massa e língua.",
+      "description": "Gracioso cachorro de pelúcia das décadas de 1950/1960 que preserva o charme clássico dos brinquedos de época. Com estrutura firme que se mantém em pé sozinha, o modelo destaca-se pelo nariz em massa e pela língua à mostra — um detalhe típico e raro de encontrar neste formato. Medindo 35 cm de altura por 40 cm de comprimento, é uma peça de presença marcante, ideal para colecionadores de brinquedos antigos ou para compor uma decoração retrô cheia de nostalgia.\n\n• Época: Décadas de 1950/1960\n• Dimensões: 35 cm de altura x 40 cm de comprimento\n• Características: Estrutura firme (fica em pé), nariz em massa e detalhe da língua de fora",
+      "images": ["caog-frente.jpg", "caog-lado.jpg"],
+      "category": "brinquedos-avulsos",
+      "era": "Décadas de 1950/1960"
+    },
+    {
+      "id": "brinquedo-puxar-teddy-xilofone-estrela",
+      "title": "Brinquedo de Puxar Vintage – Ursinho Teddy com Xilofone de Madeira – Estrela (20 x 17 cm)",
+      "shortDescription": "Teddy mecânico Estrela: madeira, xilofone e movimento; nostalgia que encanta.",
+      "description": "Clássico brinquedo mecânico de puxar fabricado em madeira pela Estrela, versão brasileira inspirada no famoso modelo americano da Fisher-Price. Seu mecanismo preserva o funcionamento original: ao ser puxado pelo barbante, os braços articulados se movimentam e tocam o xilofone, produzindo som. Medindo 20 cm de altura por 17 cm de largura, é uma peça nostálgica, musical e cada vez mais rara de encontrar em pleno funcionamento — ideal para colecionadores de brinquedos antigos de madeira.\n\n• Fabricante: Estrela (versão brasileira inspirada no modelo americano Fisher-Price)\n• Material: Madeira\n• Dimensões: 20 cm de altura x 17 cm de largura\n• Diferenciais: Mecanismo de puxar com movimento nos braços e xilofone funcional",
+      "image": "teddy-xilofone.jpg",
+      "category": "brinquedos-avulsos"
+    },
+    {
       "id": "boneco-pato-donald-vintage",
       "title": "Boneco Pato Donald Vintage (Anos 60) – Original Americano",
+      "shortDescription": "Pato Donald original americano dos anos 60, com apito e selo de autenticação.",
       "description": "Clássico boneco em borracha do personagem mais temperamental da Disney, produzido originalmente nos Estados Unidos na década de 1960. Uma peça cheia de personalidade para colecionadores de itens clássicos da cultura pop, preservando inclusive o mecanismo de apito original em funcionamento. Possui selo de autenticação da fábrica gravado nas costas e apito sonoro ativo.",
       "images": ["pato-donald-1.jpeg", "pato-donald-2.jpeg", "pato-donald-3.jpeg"],
       "category": "brinquedos-avulsos",
@@ -11,6 +55,7 @@
     {
       "id": "boneca-chapeuzinho-vermelho-vintage",
       "title": "Boneca Chapeuzinho Vermelho Vintage (Anos 60)",
+      "shortDescription": "Boneca Chapeuzinho Vermelho em borracha; um clássico dos anos 60 para colecionar.",
       "description": "Encantadora boneca de borracha inspirada no clássico conto infantil, representativa dos brinquedos produzidos nos anos 1960. Ideal para compor coleções de bonecos antigos ou trazer um toque retrô afetivo à decoração.",
       "images": ["chapeuzinho-vermelho-1.jpeg", "chapeuzinho-vermelho-2.jpeg"],
       "category": "brinquedos-avulsos",
@@ -19,6 +64,7 @@
     {
       "id": "boneco-piu-piu-vintage",
       "title": "Boneco Piu-Piu Vintage (Anos 60)",
+      "shortDescription": "Piu-Piu vintage dos anos 60: personagem icônico para uma coleção memorável.",
       "description": "Clássico personagem dos Looney Tunes eternizado nesta edição vintage da década de 1960. Um item nostálgico de época que resgata o visual original do canário mais famoso dos desenhos animados.",
       "images": ["piu-piu-1.jpeg", "piu-piu-2.jpeg"],
       "category": "brinquedos-avulsos",
@@ -27,6 +73,7 @@
     {
       "id": "jogo-construcoes-mecanicas-piacentini",
       "title": "Jogo de Construções Mecânicas – Irmãos Piacentini (1945)",
+      "shortDescription": "Construções Piacentini de 1945: raridade brasileira para apaixonados por engenharia.",
       "description": "Verdadeira raridade da indústria brasileira de brinquedos educativos, fabricado em 1945 pela histórica Fábrica de Brinquedos Finos Irmãos Piacentini. O conjunto metálico permite montar desde mecanismos simples, como carrinhos de carga, até estruturas avançadas de engenharia, como uma prensa de duas colunas com transmissão a engrenagem. Uma peça de museu para apaixonados por modelismo, engenharia e história do brinquedo nacional. Acompanha manual original de construção, folheto de peças e componentes metálicos.",
       "images": [
         "jogo-construcao-pecas.jpg",
@@ -39,6 +86,7 @@
     {
       "id": "jogo-banco-imobiliario-classico",
       "title": "Jogo Banco Imobiliário Clássico – Estrela",
+      "shortDescription": "Banco Imobiliário clássico da Estrela: nostalgia, estratégia e partidas inesquecíveis.",
       "description": "O jogo de tabuleiro que atravessou gerações e marcou reuniões de família em todo o Brasil, distribuído pela tradicional Estrela. Um ícone indispensável em qualquer acervo de jogos de tabuleiro clássicos. Acompanha tabuleiro e componentes de jogo.",
       "images": ["jogos-banco1-capa.jpg", "jogos-banco1-tabuleiro.jpg"],
       "category": "jogos"
@@ -46,6 +94,7 @@
     {
       "id": "jogo-banco-imobiliario-jr",
       "title": "Jogo Banco Imobiliário Jr. – Estrela",
+      "shortDescription": "Banco Imobiliário Jr. da Estrela: diversão rápida para novas gerações.",
       "description": "Versão mais dinâmica e acessível do maior clássico da Estrela, pensada para partidas rápidas sem perder a essência da negociação de propriedades. Ótimo item para colecionadores da linha de jogos da marca ou para apresentar o clássico às novas gerações. Acompanha tabuleiro e componentes de jogo.",
       "images": ["jogos-banco2-capa.jpg"],
       "category": "jogos"
@@ -53,6 +102,7 @@
     {
       "id": "conjunto-olimpiadas-toquio-1964-pepsi",
       "title": "Conjunto 9 Bonecos Olimpíadas Tóquio 1964 – Pepsi",
+      "shortDescription": "Conjunto Pepsi com nove atletas de Tóquio 1964; raridade completa para colecionar.",
       "description": "Raro conjunto promocional lançado pela Pepsi em celebração aos Jogos Olímpicos de Tóquio de 1964. O lote reúne nove miniaturas de atletas em plástico branco, capturando diferentes modalidades esportivas com o charme característico dos brindes colecionáveis da década de 1960. Composição: 9 bonecos (Boxe, Corrida, Lançamento de Dardo, Lançamento de Disco, Esgrima, Futebol, Halterofilismo, Natação Feminina e Tiro). Venda exclusiva do conjunto fechado.",
       "images": [
         "colecao-olimpiadas-9-frente.jpg",
@@ -66,6 +116,7 @@
     {
       "id": "boneco-boxe-olimpiadas-pepsi",
       "title": "Boneco Boxe – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Boxe, Tóquio 1964: peça essencial para completar sua coleção.",
       "description": "Miniatura promocional distribuída pela Pepsi para os Jogos Olímpicos de Tóquio de 1964, retratando a modalidade Boxe. Peça avulsa ideal para colecionadores da série olímpica da marca. Material: plástico branco.",
       "images": ["olimpiadas-boxe-frente.jpg", "olimpiadas-boxe-verso.jpg"],
       "category": "pecas-avulsas",
@@ -75,6 +126,7 @@
     {
       "id": "boneco-corrida-olimpiadas-pepsi",
       "title": "Boneco Corrida – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Corrida, Tóquio 1964: um clássico olímpico para colecionar.",
       "description": "Miniatura promocional distribuída pela Pepsi em homenagem aos Jogos Olímpicos de Tóquio de 1964, representando o atletismo na modalidade Corrida. Peça avulsa de época com acabamento clássico em plástico branco.",
       "images": ["olimpiadas-corrida-frente.jpg", "olimpiadas-corrida-verso.jpg"],
       "category": "pecas-avulsas",
@@ -84,6 +136,7 @@
     {
       "id": "boneco-lancamento-dardo-olimpiadas-pepsi",
       "title": "Boneco Lançamento de Dardo – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Dardo, Tóquio 1964: detalhe raro para sua coleção olímpica.",
       "description": "Miniatura promocional lançada pela Pepsi para os Jogos Olímpicos de Tóquio de 1964, retratando um atleta na prova de Lançamento de Dardo. Peça avulsa em plástico branco.",
       "images": ["olimpiadas-dardo-frente.jpg", "olimpiadas-dardo-verso.jpg"],
       "category": "pecas-avulsas",
@@ -93,6 +146,7 @@
     {
       "id": "boneco-lancamento-disco-olimpiadas-pepsi",
       "title": "Boneco Lançamento de Disco – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Disco, Tóquio 1964: nostalgia esportiva em plástico branco.",
       "description": "Miniatura promocional da série olímpica da Pepsi de 1964, eternizando a clássica pose do Lançamento de Disco. Produzido em plástico branco, é um item histórico dos brindes promocionais da década.",
       "images": ["olimpiadas-disco-frente.jpg", "olimpiadas-disco-verso.jpg"],
       "category": "pecas-avulsas",
@@ -102,6 +156,7 @@
     {
       "id": "boneco-esgrima-olimpiadas-pepsi",
       "title": "Boneco Esgrima – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Esgrima, Tóquio 1964: peça rara para colecionadores atentos.",
       "description": "Miniatura promocional distribuída pela Pepsi durante os Jogos Olímpicos de Tóquio de 1964, retratando um esgrimista em posição de combate. Peça avulsa em plástico branco para colecionadores de memorabilia esportiva.",
       "images": ["olimpiadas-esgrima-frente.jpg", "olimpiadas-esgrima-verso.jpg"],
       "category": "pecas-avulsas",
@@ -111,6 +166,7 @@
     {
       "id": "boneco-futebol-olimpiadas-pepsi",
       "title": "Boneco Futebol – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Futebol, Tóquio 1964: um ícone olímpico para sua coleção.",
       "description": "Miniatura promocional da coleção Jogos Olímpicos de Tóquio 1964 da Pepsi, representando o Futebol. Uma das figuras mais procuradas da série, fabricada em plástico branco.",
       "images": ["olimpiadas-futebol-frente.jpg", "olimpiadas-futebol-verso.jpg"],
       "category": "pecas-avulsas",
@@ -120,6 +176,7 @@
     {
       "id": "boneco-halterofilismo-olimpiadas-pepsi",
       "title": "Boneco Halterofilismo – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Halterofilismo, Tóquio 1964: raridade para completar a série.",
       "description": "Miniatura da série Tóquio 1964 distribuída pela Pepsi, retratando um atleta do Halterofilismo em levantamento de peso. Item avulso em plástico branco com detalhes característicos da época.",
       "images": ["olimpiadas-halterofilismo-frente.jpg", "olimpiadas-halterofilismo-verso.jpg"],
       "category": "pecas-avulsas",
@@ -129,6 +186,7 @@
     {
       "id": "boneco-natacao-feminina-olimpiadas-pepsi",
       "title": "Boneco Natação Feminina – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Natação Feminina, Tóquio 1964: charme olímpico de época.",
       "description": "Miniatura da coleção Jogos Olímpicos de Tóquio 1964 da Pepsi, retratando uma atleta da Natação Feminina. Peça avulsa em plástico branco, representativa dos brindes colecionáveis da década de 1960.",
       "images": ["olimpiadas-natacao-frente.jpg", "olimpiadas-natacao-verso.jpg"],
       "category": "pecas-avulsas",
@@ -138,6 +196,7 @@
     {
       "id": "boneco-tiro-olimpiadas-pepsi",
       "title": "Boneco Tiro – Coleção Olimpíadas Tóquio 1964 (Pepsi)",
+      "shortDescription": "Miniatura Pepsi de Tiro Esportivo, Tóquio 1964: peça rara para completar a série.",
       "description": "Miniatura promocional lançada pela Pepsi para os Jogos Olímpicos de Tóquio de 1964, retratando a modalidade Tiro Esportivo. Peça avulsa em plástico branco.",
       "images": ["olimpiadas-tiro-frente.jpg", "olimpiadas-tiro-verso.jpg"],
       "category": "pecas-avulsas",
@@ -147,6 +206,7 @@
     {
       "id": "boneca-alice-coca-cola-disney",
       "title": "Boneca Alice – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Alice em plástico azul: encanto clássico da parceria Coca-Cola e Disney.",
       "description": "Miniatura promocional da Alice no País das Maravilhas pertencente à clássica coleção Coca-Cola e Disney da década de 1960. Produzida em plástico azul, reúne o apelo nostálgico da parceria histórica com a memória afetiva dos brindes de época.",
       "images": ["cocadisney-alice-frente.jpg", "cocadisney-alice-verso.jpg"],
       "category": "pecas-avulsas",
@@ -156,6 +216,7 @@
     {
       "id": "boneco-bambi-coca-cola-disney",
       "title": "Boneco Bambi – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Bambi em plástico azul: lembrança afetiva e raro brinde Coca-Cola Disney.",
       "description": "Miniatura promocional do Bambi, integrante da série Coca-Cola e Disney dos anos 1960. Fabricado em plástico azul, é uma peça clássica para quem coleciona itens promocionais vintage e personagens da Disney.",
       "images": ["cocadisney-bambi-frente.jpg", "cocadisney-bambi-verso.jpg"],
       "category": "pecas-avulsas",
@@ -165,6 +226,7 @@
     {
       "id": "boneca-branca-de-neve-coca-cola-disney",
       "title": "Boneca Branca de Neve – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Branca de Neve em plástico azul: clássico Disney para coleções especiais.",
       "description": "Miniatura promocional da Branca de Neve da coleção Coca-Cola e Disney da década de 1960. Confeccionada em plástico azul, representa um dos grandes clássicos da animação em formato colecionável de época.",
       "images": ["cocadisney-brancadeneve-frente.jpg", "cocadisney-brancadeneve-verso.jpg"],
       "category": "pecas-avulsas",
@@ -174,6 +236,7 @@
     {
       "id": "boneco-pato-donald-coca-cola-disney",
       "title": "Boneco Pato Donald – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Pato Donald em plástico azul: personalidade clássica em brinde Coca-Cola Disney.",
       "description": "Miniatura promocional do Pato Donald da coleção Coca-Cola e Disney dos anos 1960. Produzido em plástico azul, destaca-se pela personalidade marcante do personagem e pelo valor histórico dos brindes da década.",
       "images": ["cocadisney-donald-frente.jpg", "cocadisney-donald-verso.jpg"],
       "category": "pecas-avulsas",
@@ -183,6 +246,7 @@
     {
       "id": "boneco-dumbo-coca-cola-disney",
       "title": "Boneco Dumbo – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Dumbo em plástico branco: peça diferenciada da coleção Coca-Cola Disney.",
       "description": "Miniatura promocional do Dumbo pertencente à coleção Coca-Cola e Disney da década de 1960. Diferencia-se na série pelo acabamento em plástico branco, unindo nostalgia e raridade colecionável.",
       "images": ["cocadisney-dumbo-frente.jpg", "cocadisney-dumbo-verso.jpg"],
       "category": "pecas-avulsas",
@@ -192,6 +256,7 @@
     {
       "id": "boneco-dunga-coca-cola-disney",
       "title": "Boneco Dunga – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Dunga em plástico azul: charme clássico para completar a turma da Branca de Neve.",
       "description": "Miniatura promocional do Dunga da coleção Coca-Cola e Disney da década de 1960. Feito em plástico azul, é uma peça charmosa para colecionadores de brindes antigos.",
       "images": ["cocadisney-dunga-frente.jpg", "cocadisney-dunga-verso.jpg"],
       "category": "pecas-avulsas",
@@ -201,6 +266,7 @@
     {
       "id": "boneco-grilo-falante-coca-cola-disney",
       "title": "Boneco Grilo Falante – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Grilo Falante em plástico azul: personagem icônico em brinde Disney raro.",
       "description": "Miniatura promocional do Grilo Falante da coleção Coca-Cola e Disney dos anos 1960. Fabricado em plástico azul, traz o charme de um dos personagens mais icônicos do universo Disney em edição vintage.",
       "images": ["cocadisney-grilo-frente.jpg", "cocadisney-grilo-verso.jpg"],
       "category": "pecas-avulsas",
@@ -210,6 +276,7 @@
     {
       "id": "boneco-huguinho-coca-cola-disney",
       "title": "Boneco Huguinho – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Huguinho em plástico azul: peça essencial para colecionadores da turma Disney.",
       "description": "Miniatura promocional do Huguinho integrante da coleção Coca-Cola e Disney da década de 1960. Produzido em plástico azul, é ótimo para quem reúne os sobrinhos do Pato Donald ou itens promocionais clássicos.",
       "images": ["cocadisney-huguinho-frente.jpg", "cocadisney-huguinho-verso.jpg"],
       "category": "pecas-avulsas",
@@ -219,6 +286,7 @@
     {
       "id": "boneca-margarida-coca-cola-disney",
       "title": "Boneca Margarida – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Margarida em plástico azul: elegância clássica em brinde Coca-Cola Disney.",
       "description": "Miniatura promocional da Margarida da coleção Coca-Cola e Disney dos anos 1960. Confeccionada em plástico azul, combina o apelo afetivo da personagem com o estilo característico das miniaturas da época.",
       "images": ["cocadisney-margarida-frente.jpg", "cocadisney-margarida-verso.jpg"],
       "category": "pecas-avulsas",
@@ -228,6 +296,7 @@
     {
       "id": "boneca-millie-coca-cola-disney",
       "title": "Boneca Millie – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Millie em plástico azul: personagem raro para coleções Disney bem completas.",
       "description": "Miniatura promocional da Millie pertencente à série Coca-Cola e Disney da década de 1960. Feita em plástico azul, é uma opção interessante para colecionadores atentos aos personagens secundários da linha.",
       "images": ["cocadisney-melinda-frente.jpg", "cocadisney-melinda-verso.jpg"],
       "category": "pecas-avulsas",
@@ -237,6 +306,7 @@
     {
       "id": "boneco-mickey-coca-cola-disney",
       "title": "Boneco Mickey – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Mickey em plástico azul: símbolo Disney em brinde histórico dos anos 60.",
       "description": "Miniatura promocional do Mickey Mouse da coleção Coca-Cola e Disney da década de 1960. Fabricado em plástico azul, reúne o símbolo máximo da Disney ao charme histórico dos brindes colecionáveis dos anos 60.",
       "images": ["cocadisney-mickey-frente.jpg", "cocadisney-mickey-verso.jpg"],
       "category": "pecas-avulsas",
@@ -246,6 +316,7 @@
     {
       "id": "boneca-minnie-coca-cola-disney",
       "title": "Boneca Minnie – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Minnie em plástico azul: charme eterno em miniatura Coca-Cola Disney.",
       "description": "Miniatura promocional da Minnie da coleção Coca-Cola e Disney dos anos 1960. Produzida em plástico azul, é um item clássico de época que enriquece coleções temáticas da Disney.",
       "images": ["cocadisney-minie-frente.jpg", "cocadisney-minie-verso.jpg"],
       "category": "pecas-avulsas",
@@ -255,6 +326,7 @@
     {
       "id": "boneco-peter-pan-coca-cola-disney",
       "title": "Boneco Peter Pan – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Peter Pan em plástico azul: aventura e nostalgia em peça Coca-Cola Disney.",
       "description": "Miniatura promocional do Peter Pan da coleção Coca-Cola e Disney da década de 1960. Feito em plástico azul, remete às aventuras na Terra do Nunca e ao universo dos colecionáveis vintage.",
       "images": ["cocadisney-peterpan-frente.jpg", "cocadisney-peterpan-verso.jpg"],
       "category": "pecas-avulsas",
@@ -264,6 +336,7 @@
     {
       "id": "boneco-pinoquio-coca-cola-disney",
       "title": "Boneco Pinóquio – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Pinóquio em plástico branco: peça diferenciada da coleção Coca-Cola Disney.",
       "description": "Miniatura promocional do Pinóquio integrante da coleção Coca-Cola e Disney dos anos 1960. Destaca-se pelo acabamento em plástico branco, sendo uma peça clássica para colecionadores da linha.",
       "images": ["cocadisney-pinoquio-frente.jpg", "cocadisney-pinoquio-verso.jpg"],
       "category": "pecas-avulsas",
@@ -273,6 +346,7 @@
     {
       "id": "boneco-pluto-coca-cola-disney",
       "title": "Boneco Pluto – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Pluto em plástico branco: clássico da turma Disney para colecionadores.",
       "description": "Miniatura promocional do Pluto da coleção Coca-Cola e Disney da década de 1960. Fabricado em plástico branco, é um item nostálgico de época muito procurado por fãs da turma clássica.",
       "images": ["cocadisney-pluto-frente.jpg", "cocadisney-pluto-verso.jpg"],
       "category": "pecas-avulsas",
@@ -282,6 +356,7 @@
     {
       "id": "boneca-sininho-coca-cola-disney",
       "title": "Boneca Sininho – Coleção Coca-Cola Disney (Anos 60)",
+      "shortDescription": "Sininho em plástico azul: delicadeza e nostalgia em miniatura Disney.",
       "description": "Miniatura promocional da Sininho da coleção Coca-Cola e Disney dos anos 1960. Feita em plástico azul, é uma peça delicada e apreciada em coleções temáticas da Disney.",
       "images": ["cocadisney-sininho-frente.jpg", "cocadisney-sininho-verso.jpg"],
       "category": "pecas-avulsas",
@@ -291,11 +366,11 @@
     {
       "id": "conjunto-bonecos-coca-cola-disney",
       "title": "Conjunto de Bonecos – Coleção Coca-Cola Disney (Anos 60)",
-      "description": "Seleção de bonecos da coleção Coca-Cola e Disney da década de 1960 em bom estado de conservação. O conjunto reúne personagens clássicos, incluindo Sininho, Pluto com rabo, Peter Pan e Bambi — figuras conhecidas pela maior delicadeza e fragilidade estrutural. As peças requerem cuidado extra no manuseio e transporte.",
+      "shortDescription": "Conjunto com Sininho, Pluto, Peter Pan e Bambi; raridade Coca-Cola Disney.",
+      "description": "Seleção de bonecos da coleção Coca-Cola e Disney da década de 1960. O conjunto reúne personagens clássicos, incluindo Sininho, Pluto com rabo, Peter Pan e Bambi — figuras conhecidas pela maior delicadeza e fragilidade estrutural. As peças requerem cuidado extra no manuseio e transporte.",
       "image": "colecao-cocadisney-frente.jpg",
       "category": "colecoes",
       "era": "Década de 1960",
-      "condition": "Bom estado de conservação",
       "collectionName": "Coca-Cola / Disney"
     }
   ]

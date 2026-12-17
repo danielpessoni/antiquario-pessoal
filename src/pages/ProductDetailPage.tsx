@@ -159,14 +159,6 @@ export function ProductDetailPage({ productId }: { productId: string }) {
                 </dd>
               </div>
             )}
-            {piece.condition && (
-              <div>
-                <dt className="text-xs uppercase tracking-wider text-text-tertiary">
-                  Estado de conservação
-                </dt>
-                <dd className="mt-1 font-semibold text-heading">{piece.condition}</dd>
-              </div>
-            )}
             {piece.era && (
               <div>
                 <dt className="text-xs uppercase tracking-wider text-text-tertiary">
@@ -177,7 +169,7 @@ export function ProductDetailPage({ productId }: { productId: string }) {
             )}
           </dl>
 
-          <p className="mt-8 text-base leading-relaxed text-text-secondary">
+          <p className="mt-8 whitespace-pre-line text-base leading-relaxed text-text-secondary">
             {piece.description}
           </p>
           <p className="mt-5 rounded-md bg-surface-alt p-4 text-sm text-text-secondary">

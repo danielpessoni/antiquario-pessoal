@@ -3,11 +3,11 @@ export type CategorySlug = string
 export interface CatalogItemInput {
   id: string
   title: string
+  shortDescription: string
   description: string
   images?: string[]
   image?: string
   category: CategorySlug
-  condition?: string
   era?: string
   collectionName?: string
 }

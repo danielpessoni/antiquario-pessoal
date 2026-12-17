@@ -32,6 +32,8 @@ function isCatalogItemInput(value: unknown): value is CatalogItemInput {
     item.id.trim().length > 0 &&
     typeof item.title === 'string' &&
     item.title.trim().length > 0 &&
+    typeof item.shortDescription === 'string' &&
+    item.shortDescription.trim().length > 0 &&
     typeof item.description === 'string' &&
     typeof item.category === 'string'
   )

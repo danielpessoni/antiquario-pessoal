@@ -39,9 +39,7 @@ export function ProductCard({ piece }: { piece: CatalogPiece }) {
 
         <h2 className="font-display text-2xl font-bold text-heading">{piece.title}</h2>
         <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-          {[piece.collectionName, piece.era, piece.condition]
-            .filter(Boolean)
-            .join(' · ') || piece.description}
+          {piece.shortDescription}
         </p>
 
         <div className="mt-5 flex items-center justify-between gap-3">
