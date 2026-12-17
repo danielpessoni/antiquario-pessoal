@@ -1,7 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import type { CatalogPiece } from '../types/catalog'
 import { CATEGORIES } from '../data/categories'
+import capaColecoesUrl from '../products/images/site/vitrine/capa-colecoes.jpg'
+import capaAvulsosUrl from '../products/images/site/vitrine/capa-avulsos.jpg'
 import { ImagePlaceholder } from './ImagePlaceholder'
+
+const categoryImages: Partial<Record<(typeof CATEGORIES)[number]['slug'], string>> = {
+  colecoes: capaColecoesUrl,
+  'pecas-avulsas': capaAvulsosUrl,
+}
 
 export function Categories({ pieces }: { pieces: CatalogPiece[] }) {
   return (
@@ -24,6 +31,7 @@ export function Categories({ pieces }: { pieces: CatalogPiece[] }) {
         {CATEGORIES.map((category) => {
           const count = pieces.filter((piece) => piece.category === category.slug).length
           const countLabel = `${count} ${count === 1 ? 'peça' : 'peças'}`
+          const categoryImage = categoryImages[category.slug]
 
           return (
             <Link
@@ -31,11 +39,19 @@ export function Categories({ pieces }: { pieces: CatalogPiece[] }) {
               to={`/products/category/${category.slug}`}
               className="relative h-[400px] w-[86%] shrink-0 snap-start overflow-hidden rounded-[20px] bg-surface-alt sm:w-[48%] lg:w-auto"
             >
-              <ImagePlaceholder
-                label={category.label}
-                hint="Foto futura da categoria"
-                className="rounded-[20px]"
-              />
+              {categoryImage ? (
+                <img
+                  src={categoryImage}
+                  alt={`Vitrine de ${category.label}`}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <ImagePlaceholder
+                  label={category.label}
+                  hint="Foto futura da categoria"
+                  className="rounded-[20px]"
+                />
+              )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 pt-16 text-white">
                 <span className="block font-display text-2xl font-semibold">
                   {category.label}
