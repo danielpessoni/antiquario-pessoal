@@ -25,8 +25,8 @@ export function buildBagMessage(
     return `Oi, me interessei no produto ${pieces[0].title}. Podemos negociá-lo?`
   }
 
-  const titles = pieces.map((piece) => piece.title).join(', ')
-  return `Oi, me interessei nos produtos ${titles}. Podemos negociá-los?`
+  const titles = pieces.map((piece) => `• ${piece.title};`).join('\n')
+  return `Oi, me interessei por este(s) produto(s):\n${titles}\n\nPodemos negociar?`
 }
 
 export function buildWhatsappUrl(message: string, rawPhone?: string): string | null {
