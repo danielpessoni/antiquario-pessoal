@@ -3,11 +3,15 @@ import type { CatalogPiece } from '../types/catalog'
 import { CATEGORIES } from '../data/categories'
 import capaColecoesUrl from '../products/images/site/vitrine/capa-colecoes.jpg'
 import capaAvulsosUrl from '../products/images/site/vitrine/capa-avulsos.jpg'
+import bonecosDisneyUrl from '../products/images/brinquedos/bonecos-grandes-disney.jpg'
+import jogoConstrucaoPecasUrl from '../products/images/jogos/construcoes-mecanicas-piacentini/jogo-construcao-pecas.jpg'
 import { ImagePlaceholder } from './ImagePlaceholder'
 
 const categoryImages: Partial<Record<(typeof CATEGORIES)[number]['slug'], string>> = {
   colecoes: capaColecoesUrl,
   'pecas-avulsas': capaAvulsosUrl,
+  'brinquedos-avulsos': bonecosDisneyUrl,
+  jogos: jogoConstrucaoPecasUrl,
 }
 
 export function Categories({ pieces }: { pieces: CatalogPiece[] }) {
