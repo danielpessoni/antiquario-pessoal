@@ -224,13 +224,13 @@ export function Gallery({ pieces }: { pieces: CatalogPiece[] }) {
           imageIndex={0}
           label="Pelúcias em destaque"
           linkLabel="Ver Pelúcias"
-          className="h-[240px] md:col-start-4 md:row-start-2 md:h-auto"
+          className="order-1 h-[240px] md:order-none md:col-start-4 md:row-start-2 md:h-auto"
         />
         <GalleryTile
           imageUrl={manualConstrucaoUrl}
           label="Manuais e outros produtos"
           linkLabel="Ver Acervo"
-          className="h-[240px] md:col-span-2 md:col-start-1 md:row-start-3 md:h-auto"
+          className="order-3 h-[240px] md:order-none md:col-span-2 md:col-start-1 md:row-start-3 md:h-auto"
         />
         <RotatingGalleryTile
           pieces={plushies}
@@ -240,7 +240,7 @@ export function Gallery({ pieces }: { pieces: CatalogPiece[] }) {
           imageIndex={1}
           label="Pelúcias em destaque"
           linkLabel="Ver Pelúcias"
-          className="h-[240px] md:col-start-4 md:row-start-3 md:h-auto"
+          className="order-2 h-[240px] md:order-none md:col-start-4 md:row-start-3 md:h-auto"
         />
       </div>
     </section>
