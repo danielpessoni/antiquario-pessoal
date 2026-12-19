@@ -13,7 +13,7 @@ export function ProductCard({ piece }: { piece: CatalogPiece }) {
     <article className="overflow-hidden rounded-2xl bg-background shadow-md">
       <Link
         to={`/products/${piece.id}`}
-        className="block h-64 overflow-hidden bg-surface-alt"
+        className="product-image-background block h-64 overflow-hidden"
       >
         {piece.imageUrls[0] ? (
           <img

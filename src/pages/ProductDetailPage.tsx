@@ -69,7 +69,7 @@ export function ProductDetailPage({ productId }: { productId: string }) {
 
       <div className="flex flex-col gap-10 lg:flex-row">
         <div className="lg:w-1/2">
-          <div className="relative h-[420px] overflow-hidden rounded-2xl bg-surface-alt md:h-[560px]">
+          <div className="product-image-background relative h-[420px] overflow-hidden rounded-2xl md:h-[560px]">
             {piece.imageUrls[activeImage] ? (
               <img
                 src={piece.imageUrls[activeImage]}
@@ -128,7 +128,7 @@ export function ProductDetailPage({ productId }: { productId: string }) {
                   key={url}
                   type="button"
                   onClick={() => setActiveImage(index)}
-                  className={`h-20 w-20 overflow-hidden rounded-md border-2 bg-surface-alt ${
+                  className={`product-image-background h-20 w-20 overflow-hidden rounded-md border-2 ${
                     activeImage === index ? 'border-primary' : 'border-transparent'
                   }`}
                   aria-label={`Mostrar imagem ${index + 1}`}

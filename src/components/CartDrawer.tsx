@@ -89,7 +89,7 @@ export function CartDrawer() {
                     <Link
                       to={`/products/${piece.id}`}
                       onClick={closeBag}
-                      className="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-surface-alt"
+                      className="product-image-background h-20 w-20 shrink-0 overflow-hidden rounded-md"
                     >
                       {piece.imageUrls[0] ? (
                         <img

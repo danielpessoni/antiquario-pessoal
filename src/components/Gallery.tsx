@@ -40,7 +40,7 @@ function GalleryTile({
   return (
     <article className={`group relative overflow-hidden rounded-[20px] ${className}`}>
       {currentImageUrl ? (
-        <div className="absolute inset-0 bg-surface-alt">
+        <div className="product-image-background absolute inset-0">
           {previousImageUrl && (
             <img
               src={previousImageUrl}
