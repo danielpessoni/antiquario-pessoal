@@ -37,12 +37,12 @@ export function CartDrawer() {
         type="button"
         className="absolute inset-0 bg-black/70"
         onClick={closeBag}
-        aria-label="Fechar sacola"
+        aria-label="Fechar lista"
       />
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Sacola de Interesse"
+        aria-label="Lista de Interesse"
         aria-hidden={!isOpen}
         className={`absolute inset-y-0 right-0 flex w-80 flex-col bg-background shadow-xl transition-transform duration-300 md:w-[400px] ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
@@ -51,15 +51,17 @@ export function CartDrawer() {
         <header className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
             <h2 className="font-display text-2xl font-bold text-heading">
-              Sacola de Interesse
+              Lista de Interesse
             </h2>
-            <p className="text-sm text-text-tertiary">{itemCountLabel}</p>
+            <p className="text-sm text-text-tertiary">
+              {itemCountLabel} · Conversa pelo WhatsApp
+            </p>
           </div>
           <button
             type="button"
             onClick={closeBag}
             className="grid h-10 w-10 place-items-center rounded-full border border-border"
-            aria-label="Fechar sacola"
+            aria-label="Fechar lista"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
@@ -69,10 +71,10 @@ export function CartDrawer() {
           {items.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border bg-surface p-6 text-center">
               <p className="font-display text-xl font-semibold text-heading">
-                Sua sacola está vazia
+                Sua lista está vazia
               </p>
               <p className="mt-2 text-sm text-text-secondary">
-                Adicione peças do acervo para montar uma lista de interesse.
+                Marque as peças que despertaram seu interesse.
               </p>
             </div>
           ) : (
@@ -145,10 +147,11 @@ export function CartDrawer() {
               className="mb-4 flex items-center gap-2 text-sm text-text-tertiary hover:text-error"
             >
               <Trash2 aria-hidden="true" className="h-4 w-4" />
-              Limpar sacola
+              Limpar lista
             </button>
             <p className="mb-4 text-xs leading-relaxed text-text-secondary">
-              Valores e condições de envio/retirada são combinados na conversa.
+              Sua lista será enviada pelo WhatsApp. O site não realiza pagamento
+              nem reserva automaticamente nenhuma peça.
             </p>
             {whatsappUrl ? (
               <a
@@ -157,7 +160,7 @@ export function CartDrawer() {
                 rel="noreferrer"
                 className="flex w-full items-center justify-center rounded-md bg-whatsapp px-4 py-3 font-semibold text-white hover:bg-whatsapp-hover"
               >
-                Enviar Lista no WhatsApp
+                Enviar lista pelo WhatsApp
               </a>
             ) : (
               <p

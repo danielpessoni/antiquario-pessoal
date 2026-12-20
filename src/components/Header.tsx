@@ -1,4 +1,4 @@
-import { Menu, ShoppingBag } from 'lucide-react'
+import { Heart, Menu } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { CATEGORIES } from '../data/categories'
 import { useCart } from '../contexts/CartContext'
@@ -40,9 +40,9 @@ export function Header({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
             type="button"
             onClick={openBag}
             className="relative grid h-10 w-10 place-items-center rounded-full border border-border text-heading hover:bg-surface-alt"
-            aria-label={`Abrir sacola com ${itemCount} peça(s)`}
+            aria-label={`Abrir lista de interesse com ${itemCount} peça(s)`}
           >
-            <ShoppingBag aria-hidden="true" className="h-5 w-5" />
+            <Heart aria-hidden="true" className="h-5 w-5" />
             {itemCount > 0 && (
               <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-error px-1 text-xs font-bold text-white">
                 {itemCount}

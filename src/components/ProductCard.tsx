@@ -35,6 +35,9 @@ export function ProductCard({ piece }: { piece: CatalogPiece }) {
           <span className="rounded-full bg-accent-light px-3 py-1 text-xs font-semibold text-accent">
             {category?.label ?? piece.category}
           </span>
+          <span className="rounded-full border border-border px-3 py-1 text-xs font-semibold text-text-secondary">
+            Sem preço publicado
+          </span>
         </div>
 
         <h2 className="font-display text-2xl font-bold text-heading">{piece.title}</h2>
@@ -58,7 +61,7 @@ export function ProductCard({ piece }: { piece: CatalogPiece }) {
                 : 'border-primary text-primary hover:bg-primary hover:text-white'
             }`}
           >
-            {selected ? 'Na sacola' : 'Adicionar à sacola'}
+            {selected ? 'Interesse marcado' : 'Marcar como interesse'}
           </button>
         </div>
       </div>

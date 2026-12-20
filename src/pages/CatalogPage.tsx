@@ -44,7 +44,11 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary">
           {category?.description ??
-            'Explore as peças disponíveis e monte uma lista de interesse para negociar diretamente.'}
+            'Marque as peças que despertaram seu interesse. Depois, envie a lista pelo WhatsApp para consultar disponibilidade, valores e condições.'}
+        </p>
+        <p className="mt-4 max-w-2xl rounded-md border border-accent/30 bg-accent-light px-4 py-3 text-sm font-medium text-heading">
+          Este catálogo não exibe preços, não realiza pagamentos e não finaliza
+          compras.
         </p>
       </header>
 

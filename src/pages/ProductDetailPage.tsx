@@ -173,8 +173,9 @@ export function ProductDetailPage({ productId }: { productId: string }) {
             {piece.description}
           </p>
           <p className="mt-5 rounded-md bg-surface-alt p-4 text-sm text-text-secondary">
-            Peça disponível para negociação direta — valores e condições de retirada
-            ou envio são combinados pelo WhatsApp.
+            Esta peça não possui preço publicado no site. O site não realiza
+            pagamentos: a disponibilidade, os valores e as condições são conversados
+            diretamente pelo WhatsApp.
           </p>
 
           {whatsappUrl && (
@@ -193,8 +194,8 @@ export function ProductDetailPage({ productId }: { productId: string }) {
             className="mt-3 w-full rounded-md border border-primary px-5 py-3 font-semibold text-primary hover:bg-primary hover:text-white"
           >
             {selected
-              ? 'Na sacola — Abrir sacola'
-              : 'Adicionar à Sacola de Interesse'}
+              ? 'Interesse marcado — Abrir lista'
+              : 'Adicionar à Lista de Interesse'}
           </button>
         </div>
       </div>

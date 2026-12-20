@@ -20,6 +20,9 @@ export function AboutPage() {
             {about.title}
           </h1>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-text-secondary">
+            <p className="font-semibold text-heading">
+              Este site não é uma loja online.
+            </p>
             {about.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
